@@ -158,7 +158,9 @@ export default async function CourseDetailPage({
             {/* CTA: Download — NOT Enroll Now */}
             <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
               <CurriculumDownloadButton
+                courseSlug={course.slug}
                 courseCode={course.code}
+                courseName={course.name}
                 label="Download Detailed Curriculum"
                 className="w-full sm:w-auto"
               />
@@ -324,11 +326,13 @@ export default async function CourseDetailPage({
             </h2>
             <p className="mt-4 text-sm sm:text-base text-emerald-100/80 max-w-2xl mx-auto leading-relaxed">
               The full curriculum — every phase, every module, every project, every reading — is in the
-              downloadable PDF. We keep it out of the web page so it stays in sync with the live cohorts.
+              downloadable curriculum document. We keep it out of the web page so it stays in sync with the live cohorts.
             </p>
             <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
               <CurriculumDownloadButton
+                courseSlug={course.slug}
                 courseCode={course.code}
+                courseName={course.name}
                 label="Download Detailed Curriculum"
               />
               <a
@@ -408,7 +412,9 @@ export default async function CourseDetailPage({
               </p>
               <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
                 <CurriculumDownloadButton
+                  courseSlug={course.slug}
                   courseCode={course.code}
+                  courseName={course.name}
                   label="Download Curriculum"
                 />
                 <a

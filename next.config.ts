@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
 
+  experimental: {
+    agentUpgrade: "security",
+  } as any,
+
   async headers() {
     return [
       {

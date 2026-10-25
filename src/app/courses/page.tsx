@@ -410,6 +410,8 @@ export default function CoursesPage() {
                           Explore Detailed Curriculum →
                         </Link>
                         <CurriculumDownloadButton
+                          courseSlug={course.detailedSlug.replace(/^\/courses\/|\/$/g, "")}
+                          courseName={course.title}
                           variant="ghost"
                           label="Download Curriculum"
                           className="w-full !min-h-[44px] !py-2.5 !text-xs !font-semibold"

@@ -1,31 +1,150 @@
 "use client";
 
 import { useState } from "react";
-import { Download, X, CheckCircle2, Loader2 } from "lucide-react";
+import { Download, X, CheckCircle2, Loader2, FileText } from "lucide-react";
 
-/**
- * CurriculumDownloadButton — form-gated PDF download.
- *
- * Click → opens a modal form (name, phone, email). On submit, validates inputs,
- * shows a success state, triggers a download of the PDF, and auto-closes
- * after 2.5s. The button itself shows a "Download" label by default; pass a
- * `label` prop to override.
- */
+export interface CurriculumFile {
+  file: string;
+  filename: string;
+  courseName: string;
+}
 
-const PDF_URL = "/curriculum/greenroots-curriculum-2026.pdf";
+export const COURSE_CURRICULUM_FILES: Record<string, CurriculumFile> = {
+  "devops": {
+    file: "/curriculum/Groots_DevOps_DevSecOps_AWS_90Days.docx",
+    filename: "Groots_DevOps_DevSecOps_AWS_90Days.docx",
+    courseName: "DevSecOps Mastery Track",
+  },
+  "data-analytics": {
+    file: "/curriculum/Groots_Data_Analytics_60Days.docx",
+    filename: "Groots_Data_Analytics_60Days.docx",
+    courseName: "Data Analytics for Freshers",
+  },
+  "data-science": {
+    file: "/curriculum/Groots_Data_Science.docx",
+    filename: "Groots_Data_Science.docx",
+    courseName: "Data Science & AI (DSP Track)",
+  },
+  "business-analyst": {
+    file: "/curriculum/Groots_Business_Analyst.docx",
+    filename: "Groots_Business_Analyst.docx",
+    courseName: "Business Analyst Job-Ready Program",
+  },
+  "generative-ai-azure": {
+    file: "/curriculum/Groots_Generative_AI.docx",
+    filename: "Groots_Generative_AI.docx",
+    courseName: "Generative AI & Azure AI Engineering",
+  },
+  "etl-testing": {
+    file: "/curriculum/Groots_ETL_Testing_45Days.docx",
+    filename: "Groots_ETL_Testing_45Days.docx",
+    courseName: "ETL Testing & Data Warehouse QA",
+  },
+  "power-bi": {
+    file: "/curriculum/Groots_SQL_PowerBI_100Days.docx",
+    filename: "Groots_SQL_PowerBI_100Days.docx",
+    courseName: "Power BI Developer Mastery Track",
+  },
+  "software-testing": {
+    file: "/curriculum/Groots_Software_Testing.docx",
+    filename: "Groots_Software_Testing.docx",
+    courseName: "Software Testing: Manual, Playwright & API Automation",
+  },
+  "sql-in-30-days": {
+    file: "/curriculum/Groots_SQL_30Days.docx",
+    filename: "Groots_SQL_30Days.docx",
+    courseName: "SQL in 30 Days: Zero to Database Mastery",
+  },
+};
+
+const CODE_MAP: Record<string, string> = {
+  "GR-DEV-2026": "devops",
+  "GR-DA-2026": "data-analytics",
+  "GR-DS-2026": "data-science",
+  "GR-BA-37D": "business-analyst",
+  "GR-GENAI-90": "generative-ai-azure",
+  "GR-ETL-45": "etl-testing",
+  "GR-PBI-80": "power-bi",
+  "GR-QA-PW": "software-testing",
+  "GR-SQL-30D": "sql-in-30-days",
+};
+
+export function resolveCurriculum(
+  slug?: string,
+  code?: string,
+  name?: string
+): CurriculumFile {
+  const normSlug = (slug || "").toLowerCase().trim();
+  if (normSlug && COURSE_CURRICULUM_FILES[normSlug]) {
+    return COURSE_CURRICULUM_FILES[normSlug];
+  }
+
+  const normCode = (code || "").toUpperCase().trim();
+  if (normCode && CODE_MAP[normCode]) {
+    return COURSE_CURRICULUM_FILES[CODE_MAP[normCode]];
+  }
+
+  const text = `${slug || ""} ${code || ""} ${name || ""}`.toLowerCase();
+  if (text.includes("devops") || text.includes("devsecops")) {
+    return COURSE_CURRICULUM_FILES["devops"];
+  }
+  if (text.includes("power-bi") || text.includes("power bi") || text.includes("powerbi")) {
+    return COURSE_CURRICULUM_FILES["power-bi"];
+  }
+  if (text.includes("sql") && (text.includes("30") || text.includes("mastery"))) {
+    return COURSE_CURRICULUM_FILES["sql-in-30-days"];
+  }
+  if (text.includes("etl")) {
+    return COURSE_CURRICULUM_FILES["etl-testing"];
+  }
+  if (text.includes("business") || text.includes("ba")) {
+    if (text.includes("data analyst") || text.includes("analytics")) {
+      return COURSE_CURRICULUM_FILES["data-analytics"];
+    }
+    return COURSE_CURRICULUM_FILES["business-analyst"];
+  }
+  if (text.includes("data analytics") || text.includes("analytics")) {
+    return COURSE_CURRICULUM_FILES["data-analytics"];
+  }
+  if (text.includes("data science") || text.includes("science")) {
+    return COURSE_CURRICULUM_FILES["data-science"];
+  }
+  if (text.includes("gen") || text.includes("azure") || text.includes("generative")) {
+    return COURSE_CURRICULUM_FILES["generative-ai-azure"];
+  }
+  if (
+    text.includes("software testing") ||
+    text.includes("playwright") ||
+    text.includes("automation") ||
+    text.includes("qa")
+  ) {
+    return COURSE_CURRICULUM_FILES["software-testing"];
+  }
+
+  // Fallback to the complete zip bundle with all 9 programs
+  return {
+    file: "/curriculum/Groots_All_Curriculums.zip",
+    filename: "Groots_All_Curriculums.zip",
+    courseName: name || "Complete 9-Program Curriculum Bundle",
+  };
+}
 
 type Props = {
   label?: string;
   className?: string;
   variant?: "primary" | "ghost";
+  courseSlug?: string;
   courseCode?: string;
+  courseName?: string;
 };
 
 export function CurriculumDownloadButton({
   label = "Download Detailed Curriculum",
   className = "",
   variant = "primary",
+  courseSlug,
   courseCode,
+  courseName,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -35,12 +154,12 @@ export function CurriculumDownloadButton({
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
+  const curriculum = resolveCurriculum(courseSlug, courseCode, courseName);
+
   const triggerDownload = () => {
-    // Build the URL with optional course code query param for analytics.
-    const url = courseCode ? `${PDF_URL}?course=${encodeURIComponent(courseCode)}` : PDF_URL;
     const a = document.createElement("a");
-    a.href = url;
-    a.download = "greenroots-curriculum-2026.pdf";
+    a.href = curriculum.file;
+    a.download = curriculum.filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -73,8 +192,13 @@ export function CurriculumDownloadButton({
           name: name.trim(),
           phone: phone.trim(),
           email: email.trim(),
-          course: courseCode || "all-courses",
+          course: curriculum.courseName || courseName || courseCode || "Curriculum Download",
           source: "curriculum-download",
+          metadata: {
+            downloadedCurriculum: curriculum.filename,
+            courseSlug: courseSlug || undefined,
+            courseCode: courseCode || undefined,
+          },
         }),
       });
       const data = await res.json();
@@ -136,11 +260,18 @@ export function CurriculumDownloadButton({
 
             {!success ? (
               <div className="p-6 sm:p-8">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-[#0878E8] bg-[#0878E8]/10 mb-2">
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>Official Curriculum · Word / DOCX</span>
+                </div>
                 <h3 className="text-xl sm:text-2xl font-black text-[#071D3A] tracking-tight">
-                  Download the curriculum
+                  Download Curriculum
                 </h3>
+                <p className="text-sm font-bold text-[#0878E8] mt-1">
+                  {curriculum.courseName}
+                </p>
                 <p className="text-xs sm:text-sm text-slate-500 mt-1 mb-6">
-                  Enter your details and the PDF will download instantly.
+                  Enter your details and <span className="font-semibold text-slate-700">{curriculum.filename}</span> will download instantly.
                 </p>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
@@ -194,12 +325,12 @@ export function CurriculumDownloadButton({
                     {submitting ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Preparing download…
+                        Preparing {curriculum.filename}…
                       </>
                     ) : (
                       <>
                         <Download className="h-4 w-4" />
-                        Download PDF
+                        Download Curriculum (.docx)
                       </>
                     )}
                   </button>
@@ -216,8 +347,11 @@ export function CurriculumDownloadButton({
                 <h3 className="text-xl sm:text-2xl font-black text-[#071D3A] tracking-tight">
                   Download started!
                 </h3>
+                <p className="text-sm font-semibold text-[#0878E8] mt-1">
+                  {curriculum.filename}
+                </p>
                 <p className="text-sm text-slate-500 mt-2">
-                  Your curriculum PDF is downloading. We&apos;ll follow up shortly to answer any questions.
+                  Your curriculum document is downloading. We&apos;ll follow up shortly to answer any questions.
                 </p>
               </div>
             )}
@@ -227,3 +361,4 @@ export function CurriculumDownloadButton({
     </>
   );
 }
+
