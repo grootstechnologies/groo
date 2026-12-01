@@ -8,10 +8,11 @@
  */
 
 export const OG_IMAGE = {
-  url: "/og-image-v2.png",
+  url: "/og-image-v3.jpg",
   width: 1200,
   height: 630,
+  type: "image/jpeg",
   alt: "Greenroots Training & Placements — Education to Employment",
 } as const;
 
-export const TWITTER_IMAGE = "/og-image-v2.png" as const;
+export const TWITTER_IMAGE = "/og-image-v3.jpg" as const;

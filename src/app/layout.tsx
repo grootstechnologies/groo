@@ -123,9 +123,10 @@ export const metadata: Metadata = {
       "Job-ready DevSecOps, Data Analytics, and Data Science training in Hyderabad and Bengaluru with placement support. Book a free career audit at our Kukatpally campus or HSR Layout office.",
     images: [
       {
-        url: "/og-image-v2.png",
+        url: "/og-image-v3.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
       },
     ],
@@ -135,7 +136,7 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
       "Job-ready DevSecOps, Data Analytics, and Data Science training in Hyderabad and Bengaluru with placement support.",
-    images: ["/og-image-v2.png"],
+    images: ["/og-image-v3.jpg"],
   },
   robots: {
     index: true,
@@ -221,6 +222,11 @@ export default function RootLayout({
             `,
           }}
         />
+        {/* End Meta Pixel Code */}
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} antialiased bg-background text-foreground`}
+      >
         <noscript>
           <img
             height="1"
@@ -230,11 +236,6 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
-        {/* End Meta Pixel Code */}
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} antialiased bg-background text-foreground`}
-      >
         {/* Site-wide structured data — Organization, LocalBusiness, Website */}
         <OrganizationJsonLd />
         <LocalBusinessJsonLd />

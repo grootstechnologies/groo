@@ -36,9 +36,10 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/og-image-v2.png",
+        url: "/og-image-v3.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
       },
     ],
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
       "Job-ready DevSecOps, Data Analytics, and Data Science training in Hyderabad and Bengaluru with placement support.",
-    images: ["/og-image-v2.png"],
+    images: ["/og-image-v3.jpg"],
   },
 };
 
