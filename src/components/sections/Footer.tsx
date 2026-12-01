@@ -41,6 +41,7 @@ const PROGRAMS = NEW_COURSES.map((course) => ({
 
 const QUICK_LINKS = [
   { name: "All Courses", href: "/courses/" },
+  { name: "Our Trainers", href: "/trainers/" },
   { name: "Reviews", href: "/reviews/" },
   { name: "CRT", href: "/crt/" },
   { name: "Study Abroad", href: "/study-abroad/" },

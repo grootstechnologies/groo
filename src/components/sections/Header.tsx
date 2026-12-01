@@ -9,6 +9,7 @@ import { DualLogo } from "@/components/logo";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Courses", href: "/courses/" },
+  { label: "Trainers", href: "/trainers/" },
   { label: "Reviews", href: "/reviews/" },
   { label: "CRT", href: "/crt/" },
   { label: "Study Abroad", href: "/study-abroad/" },
@@ -24,6 +25,7 @@ export function Header() {
   // Derive the active link directly from the pathname — no setState, no effect.
   const active = (() => {
     if (pathname.startsWith("/courses")) return "Courses";
+    if (pathname.startsWith("/trainers")) return "Trainers";
     if (pathname.startsWith("/reviews")) return "Reviews";
     if (pathname.startsWith("/crt")) return "CRT";
     if (pathname.startsWith("/study-abroad")) return "Study Abroad";

@@ -1,29 +1,11 @@
-import { AvatarPlaceholder } from "@/components/placeholders";
+import Image from "next/image";
 import TiltCard from "@/components/smoothui/tilt-card";
 import MagneticButton from "@/components/smoothui/magnetic-button";
-import { GraduationCap } from "lucide-react";
+import { ArrowRight, GraduationCap } from "lucide-react";
 import Link from "next/link";
+import { TRAINERS } from "@/data/trainers";
 
-const FOUNDERS = [
-  {
-    name: "Rushi",
-    role: "Head Trainer — Greenroots",
-    college: "Enterprise DevOps & Cloud",
-    bio: "10+ years of hands-on enterprise DevOps on AWS, GCP, and hybrid stacks. Architect-grade depth leading classroom and live-project training at Greenroots. Has guided 500+ students into roles at top tech companies across India and abroad.",
-  },
-  {
-    name: "Kiran Kumar",
-    role: "Chief Technology Mentor",
-    college: "Principal Data & Analytics Architect",
-    bio: "15+ years of enterprise architecture and data modelling experience. Specialises in Power BI, SQL performance tuning, and executive business intelligence dashboards for Fortune 500 enterprises.",
-  },
-  {
-    name: "Career Audit Team",
-    role: "Admissions & Placements",
-    college: "Hyderabad Campus Hub",
-    bio: "Dedicated 1-on-1 career audit, resume engineering, and placement support team connecting students with our 600+ recruitment partner network across Hyderabad and global tech hubs.",
-  },
-];
+const FEATURED_TRAINERS = TRAINERS.filter((t) => t.featured);
 
 export function Founders() {
   return (
@@ -46,9 +28,9 @@ export function Founders() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 items-stretch">
-          {FOUNDERS.map((f, i) => (
+          {FEATURED_TRAINERS.map((trainer) => (
             <TiltCard
-              key={`founder-${i}`}
+              key={trainer.slug}
               maxTilt={5}
               scale={1.01}
               glare={false}
@@ -58,27 +40,42 @@ export function Founders() {
                 <div>
                   <div className="relative inline-block mx-auto mb-4 sm:mb-5">
                     <span aria-hidden="true" className="absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(8,120,232,0.35),transparent_70%)] opacity-60 blur-lg transition-opacity duration-300 group-hover:opacity-100" />
-                    <AvatarPlaceholder label={f.name || "—"} className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full transition-transform duration-300 group-hover:scale-[1.04]" />
+                    <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden ring-2 ring-[#32D583]/40 transition-transform duration-300 group-hover:scale-[1.04]">
+                      <Image
+                        src={trainer.image}
+                        alt={trainer.name}
+                        fill
+                        sizes="96px"
+                        className="object-cover object-top"
+                      />
+                    </div>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">{f.name || <span className="text-gray-500">—</span>}</h3>
-                  <p className="mt-1.5 inline-block rounded-full border border-[#00B8E6]/25 bg-[#00B8E6]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7FE5F2]">{f.role || <span className="text-gray-600">—</span>}</p>
-                  <p className="text-xs text-slate-400 mt-1.5">{f.college || <span className="text-gray-700">—</span>}</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">{trainer.name}</h3>
+                  <p className="mt-1.5 inline-block rounded-full border border-[#00B8E6]/25 bg-[#00B8E6]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7FE5F2]">{trainer.role}</p>
+                  <p className="text-xs text-slate-400 mt-1.5">{trainer.organization}</p>
                 </div>
-                <p className="mt-4 sm:mt-6 text-sm text-slate-300 leading-relaxed">{f.bio || <span className="text-gray-700">—</span>}</p>
+                <p className="mt-4 sm:mt-6 text-sm text-slate-300 leading-relaxed">{trainer.bio}</p>
               </div>
             </TiltCard>
           ))}
         </div>
 
-        <div className="mt-10 sm:mt-12 lg:mt-16 text-center">
+        <div className="mt-10 sm:mt-12 lg:mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
           <MagneticButton asChild strength={12}>
             <Link
-              href="/become-a-trainer/"
-              className="w-full sm:w-auto min-h-[48px] text-center px-8 py-3.5 sm:py-4 bg-gradient-to-r from-[#32D583] to-[#00B8E6] text-white font-bold rounded-xl hover:from-[#0878E8] hover:to-[#32D583] transition-all inline-flex items-center justify-center shadow-lg shadow-[#32D583]/25 hover:shadow-xl active:scale-[0.98] cursor-pointer"
+              href="/trainers/"
+              className="w-full sm:w-auto min-h-[48px] text-center px-8 py-3.5 sm:py-4 bg-gradient-to-r from-[#32D583] to-[#00B8E6] text-white font-bold rounded-xl hover:from-[#0878E8] hover:to-[#32D583] transition-all inline-flex items-center justify-center gap-2 shadow-lg shadow-[#32D583]/25 hover:shadow-xl active:scale-[0.98] cursor-pointer"
             >
-              Apply to Join Us as a Trainer
+              <span>Meet All Trainers</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </MagneticButton>
+          <Link
+            href="/become-a-trainer/"
+            className="w-full sm:w-auto min-h-[48px] text-center px-7 py-3.5 sm:py-4 border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold rounded-xl transition-all inline-flex items-center justify-center"
+          >
+            Apply to Join Us as a Trainer
+          </Link>
         </div>
       </div>
     </section>

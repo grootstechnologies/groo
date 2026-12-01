@@ -15,6 +15,7 @@ const ROUTES: { url: string; priority: number; changeFrequency: MetadataRoute.Si
   { url: "/courses/power-bi/", priority: 0.85, changeFrequency: "monthly" },
   { url: "/courses/software-testing/", priority: 0.85, changeFrequency: "monthly" },
   { url: "/courses/sql-in-30-days/", priority: 0.85, changeFrequency: "monthly" },
+  { url: "/trainers/", priority: 0.8, changeFrequency: "monthly" },
   { url: "/study-abroad/", priority: 0.8, changeFrequency: "monthly" },
   { url: "/reviews/", priority: 0.75, changeFrequency: "weekly" },
   { url: "/crt/", priority: 0.75, changeFrequency: "monthly" },
